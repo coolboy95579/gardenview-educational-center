@@ -1,11 +1,13 @@
 # Gardenview — GitHub Pages + Cloudflare Worker
 
-This is an unofficial fan-made Gardenview site. `index.html` is the GitHub Pages homepage; `worker.js` is the optional AI guestbook backend.
+This is an unofficial fan-made Gardenview site. `index.html` is the homepage, and `worker.js` is a starter AI guestbook backend.
 
 ## Publish the site
 
-The repository is public. In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save. GitHub Pages will publish at `https://coolboy95579.github.io/gardenview-educational-center/`.
+In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save. The site URL will be `https://coolboy95579.github.io/gardenview-educational-center/`.
+
+The repository integration used for this setup could not enable Pages automatically. Until Pages is enabled in repository settings, the URL will not serve the site.
 
 ## Optional AI replies
 
-GitHub Pages is static. To enable AI replies, deploy `worker.js` as a Cloudflare Worker. Add `OPENAI_API_KEY` as a Worker secret (never put it in this repository), set `ALLOWED_ORIGIN` to `https://coolboy95579.github.io`, and optionally set `OPENAI_MODEL`. Then set `AI_REPLY_ENDPOINT` in `index.html` to your Worker URL. OpenAI API usage is billed separately. The current guestbook is browser-local and comments are not shared across visitors. Add rate limiting and moderation before a public launch.
+`worker.js` has not been deployed or connected to the website. To enable it, deploy it as a Cloudflare Worker, add `OPENAI_API_KEY` as a Worker secret (never commit the key), set `ALLOWED_ORIGIN` to `https://coolboy95579.github.io`, and optionally set `OPENAI_MODEL`. Then wire the Worker URL into the guestbook's browser-side request code. OpenAI API usage is billed separately. The guestbook currently stores comments only in each visitor's browser; comments are not shared across visitors. Add rate limiting and moderation before a public launch.
